@@ -1,0 +1,32 @@
+# Datos y resultados de cada ticket: nunca van a Git.
+tickets/*/datos/
+tickets/*/outputs/
+
+# Archivos de datos, estén donde estén.
+*.csv
+*.xlsx
+*.xls
+*.xlsm
+*.parquet
+*.zip
+*.kml
+*.kmz
+*.geojson
+*.shp
+*.shx
+*.dbf
+*.gpkg
+*.sqlite
+*.db
+
+# Credenciales
+.env
+*credentials*.json
+*service-account*.json
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,357 @@
+# CATALOGO.yaml · índice maestro de central-analitica
+#
+# El triage lo consulta antes de crear algo nuevo:
+#     python python/ca.py buscar "palabras clave"
+# Para agregar un activo, usar el comando (valida y no rompe el archivo):
+#     python python/ca.py registrar --help
+#
+# Campos de cada activo
+#   id                minúsculas, números y guiones; no se repite
+#   tipo              sql | python | dashboard | plantilla | documento | referencia | fuente | app
+#   ubicacion         repo | drive | bigquery | cloud_run | por_ubicar
+#   ruta              ruta dentro del repo, enlace de Drive o tabla de BigQuery
+#   fecha             la del archivo; en las fuentes de BigQuery, el día en que se comprobó que existen
+#   datos_personales  true si trae NIE, nombres u otros datos por persona
+#   estado            vigente | reemplazado | por_ubicar
+#   ticket, notas     opcionales
+#
+# "activos:" debe quedar como la última sección del archivo.
+
+version: 1
+actualizado: 2026-12-17
+
+activos:
+
+  # --- Herramientas y plantillas de este repo ---------------------------------
+
+  - id: py-ca
+    tipo: python
+    titulo: Línea de comandos de central-analitica
+    descripcion: Busca en el catálogo, abre tickets, importa el embudo, registra activos, valida y cierra tickets.
+    ubicacion: repo
+    ruta: python/ca.py
+    fecha: 2026-12-17
+    etiquetas: [tickets, catalogo, embudo, cierre, validar]
+    datos_personales: false
+    estado: vigente
+
+  - id: py-validar-coordenadas
+    tipo: python
+    titulo: Validador de coordenadas para El Salvador
+    descripcion: Revisa un CSV o GeoJSON de puntos y marca coordenadas vacías, en cero, invertidas, sin signo o fuera del país. Avisa de puntos repetidos.
+    ubicacion: repo
+    ruta: python/gis/validar_coordenadas.py
+    fecha: 2026-12-17
+    etiquetas: [gis, mapa, coordenadas, latitud, longitud, centros, validacion]
+    datos_personales: false
+    estado: vigente
+
+  - id: plantilla-ticket
+    tipo: plantilla
+    titulo: Plantillas del ticket (brief, handoff a Claude, auditoría en Grok, puerta humana)
+    descripcion: Los cuatro archivos que se copian a cada ticket nuevo.
+    ubicacion: repo
+    ruta: plantillas/ticket
+    fecha: 2026-12-17
+    etiquetas: [ticket, brief, handoff, claude, grok, auditoria, checklist]
+    datos_personales: false
+    estado: vigente
+
+  - id: plantilla-brief-ejecutivo
+    tipo: plantilla
+    titulo: Formato de brief ejecutivo
+    descripcion: Respuesta corta, cifras clave con fuente, cómo se calculó, reglas y quién las dio, pendientes.
+    ubicacion: repo
+    ruta: plantillas/brief_ejecutivo.md
+    fecha: 2026-12-17
+    etiquetas: [documento, resumen, informe, ejecutivo, brief]
+    datos_personales: false
+    estado: vigente
+
+  - id: plantilla-project-claude
+    tipo: plantilla
+    titulo: Instrucciones para el Project de Claude
+    descripcion: Texto para pegar en las instrucciones del Project que recibe los handoffs.
+    ubicacion: repo
+    ruta: plantillas/instrucciones_project_claude.md
+    fecha: 2026-12-17
+    etiquetas: [claude, project, handoff, instrucciones, prompt]
+    datos_personales: false
+    estado: vigente
+
+  - id: sql-plantilla
+    tipo: plantilla
+    titulo: Plantilla de query de BigQuery con encabezado y parámetros
+    descripcion: Esqueleto para guardar una query reutilizable en sql/, con propósito, parámetros, tablas y ticket de origen.
+    ubicacion: repo
+    ruta: sql/_plantilla.sql
+    fecha: 2026-12-17
+    etiquetas: [sql, bigquery, query, plantilla, parametros]
+    datos_personales: false
+    estado: vigente
+
+  # --- Tableros en Drive (paquete escolar 2027) -------------------------------
+
+  - id: dash-tablero-central-paquete-escolar-2027
+    tipo: dashboard
+    titulo: Tablero central del paquete escolar 2027
+    descripcion: Un solo HTML con pestañas para olas de producción, compra e inventario, matrícula contra tallaje y avance de matrícula por centro.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/1ctUKaxR6JrTSLUf2BlWGBI0RAFm_KqVt/view
+    fecha: 2026-12-14
+    etiquetas: [tablero, dashboard, paquete escolar, tallaje, olas, compra, inventario, matricula, centros, html]
+    datos_personales: false
+    estado: vigente
+    notas: Tablero oficial. No se actualiza sin permiso de Javier.
+
+  - id: dash-vip-compra-uniformes-2027
+    tipo: dashboard
+    titulo: Tablero VIP de compra de uniformes 2027 (con packing list de China)
+    descripcion: Qué falta y qué sobra por prenda y talla, con el packing list de China del 14 de diciembre.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/1kcoHa_3X9oyxUPFWXIIJnuXi0PsTQfKk/view
+    fecha: 2026-12-14
+    etiquetas: [tablero, dashboard, compra, uniformes, tallas, faltante, inventario, china, packing list, zapatos]
+    datos_personales: false
+    estado: vigente
+    notas: Las versiones del 8 y del 14 de diciembre sin packing list están en Documentacion/Entregables_sin_datos_por_persona.
+
+  - id: dash-olas-produccion-2027
+    tipo: dashboard
+    titulo: Olas de producción del paquete escolar 2027
+    descripcion: Tablero de las olas de producción, con alumnos, grados y centros de cada ola y su consumo de SKU.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/1uwGA9f3S0SY_hY-4p8sEDC-0SiBDw4tv/view
+    fecha: 2026-12-14
+    etiquetas: [tablero, dashboard, olas, produccion, wms, sku, centros, parvularia]
+    datos_personales: false
+    estado: vigente
+
+  - id: dash-foto-matricula-2027-vs-tallaje
+    tipo: dashboard
+    titulo: Foto de la matrícula 2027 contra el tallaje (corte del 9 de diciembre)
+    descripcion: Página corta que compara la matrícula 2027 de SIGES con el tallaje.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/15j8Z4Rhi-6Avp89QjnQpnauIbbcVcFiB/view
+    fecha: 2026-12-12
+    etiquetas: [matricula, siges, tallaje, corte, comparacion, html]
+    datos_personales: false
+    estado: vigente
+
+  - id: dash-respuestas-rapidas-matricula-tallas
+    tipo: dashboard
+    titulo: Respuestas rápidas de matrícula y tallas
+    descripcion: HTML de consulta rápida sobre matrícula y tallas, armado el 12 de diciembre.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/1D6FQEL7AFcU3q3fY9gwmManpOWSG-Gnj/view
+    fecha: 2026-12-12
+    etiquetas: [matricula, tallas, consulta, respuestas, html]
+    datos_personales: false
+    estado: vigente
+
+  - id: dash-discapacidad-tallaje-2027
+    tipo: dashboard
+    titulo: Tablero de discapacidad del tallaje 2027
+    descripcion: Estudiantes con discapacidad por tipo dentro del tallaje 2027, en cifras agregadas.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/1UB7qtIq91vRVvPimL8ziV1EwhaR7nrvy/view
+    fecha: 2026-12-08
+    etiquetas: [tablero, dashboard, discapacidad, educacion especial, tallaje]
+    datos_personales: false
+    estado: vigente
+
+  # --- Documentos y referencias en Drive --------------------------------------
+
+  - id: doc-documentacion-paquete-escolar-2027
+    tipo: documento
+    titulo: Documentación del proyecto paquete escolar 2027
+    descripcion: Fuentes de datos, cronología del 18 de noviembre al 14 de diciembre, reglas vigentes con quién dio cada una, cifras de control y pendientes.
+    ubicacion: drive
+    ruta: https://docs.google.com/document/d/1puHMJjzSdp7IAtz4cleu2IUjQOqw1aI-HPG0TwvJj7c/edit
+    fecha: 2026-12-14
+    etiquetas: [documentacion, reglas, cronologia, cifras de control, fuentes, paquete escolar, tallaje, wms]
+    datos_personales: false
+    estado: vigente
+    notas: Leer antes de cualquier ticket del paquete escolar.
+
+  - id: doc-inventario-archivos-paquete-escolar
+    tipo: documento
+    titulo: Inventario de archivos del proyecto (al 14 de diciembre)
+    descripcion: Lista de cada archivo generado y recibido, con fecha, tema, si trae datos por persona y si ya está en Drive.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/1qIH9Sl0JBTF4XWcQjJF7raJunzJvTQce/view
+    fecha: 2026-12-14
+    etiquetas: [inventario, archivos, generados, recibidos, paquete escolar]
+    datos_personales: false
+    estado: vigente
+
+  - id: doc-cambios-formato-tallaje-wms
+    tipo: documento
+    titulo: Cambios al Formato Tallaje WMS
+    descripcion: Bitácora de los cambios que se le han hecho al formato de carga al WMS.
+    ubicacion: drive
+    ruta: https://docs.google.com/document/d/1pRGCxxIj6rzR-qkY6dlpP1_KAc7GRZpET9-LEdhKI6U/edit
+    fecha: 2026-12-14
+    etiquetas: [formato, tallaje, wms, cambios, columnas, olas]
+    datos_personales: false
+    estado: vigente
+
+  - id: ref-reglas-llenado-formato-tallaje
+    tipo: referencia
+    titulo: Reglas de llenado del formato de tallaje 2027
+    descripcion: Reglas recibidas para llenar el Formato Tallaje WMS.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/1U8KbDZR5HKQBuzdNzvq2J_xR6ZeBI0z9/view
+    fecha: 2026-12-14
+    etiquetas: [reglas, formato, tallaje, wms, llenado]
+    datos_personales: false
+    estado: vigente
+
+  - id: ref-lista-sku
+    tipo: referencia
+    titulo: Lista de SKU (3 de diciembre)
+    descripcion: Códigos de artículo de 8 dígitos. Tratar siempre como texto.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/1nlm9gh77J0FVF99f5-SeHpFKvLM4K7e9/view
+    fecha: 2026-12-14
+    etiquetas: [sku, articulos, codigos, uniformes, wms]
+    datos_personales: false
+    estado: vigente
+
+  - id: ref-catalogo-articulos-por-grado-2027
+    tipo: referencia
+    titulo: Catálogo de artículos por grado 2027
+    descripcion: Qué artículos del paquete corresponden a cada grado.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/1rCHMWdnOqkdpxQGPeTDbqu5ZzqekklsX/view
+    fecha: 2026-12-14
+    etiquetas: [catalogo, articulos, grado, kit, paquete escolar, sku]
+    datos_personales: false
+    estado: vigente
+
+  - id: ref-codigos-de-grado-aplicados
+    tipo: referencia
+    titulo: Catálogo de códigos de grado aplicado (12 de diciembre)
+    descripcion: Códigos de grado usados en la base de centros y en la de estudiantes.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/1nnD4bQDsFWDJyqQSjVgCUq5dHBoddNZV/view
+    fecha: 2026-12-14
+    etiquetas: [codigos, grado, catalogo, centros, modalidad]
+    datos_personales: false
+    estado: vigente
+
+  - id: ref-validaciones-v12
+    tipo: referencia
+    titulo: Las 35 validaciones de la versión 12 del kit
+    descripcion: Lista de validaciones corridas sobre los archivos de la versión 12. Sirve de base para validar entregables parecidos.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/1Txpbg7TD-zLP2XEkao_fRtdfLBdXEwFf/view
+    fecha: 2026-12-14
+    etiquetas: [validaciones, auditoria, kit, entregable, control]
+    datos_personales: false
+    estado: vigente
+
+  - id: ref-analisis-packing-list-china
+    tipo: referencia
+    titulo: Análisis del packing list de China (14 de diciembre)
+    descripcion: Análisis del packing list contra la compra y el faltante por prenda y talla.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/124Upw0aprAzoxuDUFWVKvQSfpPDHRwqc/view
+    fecha: 2026-12-14
+    etiquetas: [compra, china, packing list, faltante, tallas, uniformes]
+    datos_personales: false
+    estado: vigente
+
+  - id: ref-extras-comprado-vs-entregar
+    tipo: referencia
+    titulo: Artículos extra 2027, comprado contra lo que se entrega
+    descripcion: Balance de artículos extra al 8 de diciembre.
+    ubicacion: drive
+    ruta: https://drive.google.com/file/d/1GdRBW3J4i42IaCHvlPuFrdSoinCZ1xW4/view
+    fecha: 2026-12-14
+    etiquetas: [extra, articulo extra, compra, balance, sku]
+    datos_personales: false
+    estado: vigente
+
+  # --- Fuentes en BigQuery (proyecto ciencia-datos-405918, solo lectura) -------
+
+  - id: bq-matricula-2027-actual
+    tipo: fuente
+    titulo: Matrícula 2027 de SIGES (vista con la carga más reciente)
+    descripcion: Vista matriculas_2027_actual. En el mismo dataset está la foto matriculas_2027_20261210.
+    ubicacion: bigquery
+    ruta: ciencia-datos-405918.siges_matricula_2027_snap.matriculas_2027_actual
+    fecha: 2026-12-17
+    etiquetas: [matricula, siges, 2027, estudiantes, nie, centros, corte]
+    datos_personales: true
+    estado: vigente
+    notas: Decir siempre con qué corte se trabajó.
+
+  - id: bq-matricula-2026
+    tipo: fuente
+    titulo: Matrícula 2026 de SIGES
+    descripcion: Tabla matricula2026 del dataset lxp_2026. Javier la señaló el 30 de noviembre como la data más reciente de 2026.
+    ubicacion: bigquery
+    ruta: ciencia-datos-405918.lxp_2026.matricula2026
+    fecha: 2026-12-17
+    etiquetas: [matricula, siges, 2026, estudiantes, nie, centros]
+    datos_personales: true
+    estado: vigente
+
+  - id: bq-tallaje-v2
+    tipo: fuente
+    titulo: Tallaje 2027, tablas del proceso de tallas (dataset Tallaje_v2)
+    descripcion: Tablas t10_alumno_limpio, t20_curva_crecimiento, t30_proyeccion_medidos, t40_features, t50_tallas_imputadas, t60_talla_final_2027, t70_padron_wms y c01_sku_uniformes. Aquí están también los modelos de talla para camisa, prenda inferior y zapato.
+    ubicacion: bigquery
+    ruta: ciencia-datos-405918.Tallaje_v2
+    fecha: 2026-12-17
+    etiquetas: [tallaje, tallas, proyeccion, modelo, imputacion, inferencia, uniformes, zapatos, sku, wms]
+    datos_personales: true
+    estado: vigente
+    notas: Las tallas de quien no tiene medida salen solo de estos modelos, nunca de medianas.
+
+  - id: bq-tallaje-v4-correcciones
+    tipo: fuente
+    titulo: Correcciones de género y de NIE del tallaje (dataset Tallaje_v4_definitiva)
+    descripcion: Tablas g00_carga_genero, g00_clases_genero, g01_genero_corregido, g02_genero_corregido_v9 y n01_nie_corregido_v9.
+    ubicacion: bigquery
+    ruta: ciencia-datos-405918.Tallaje_v4_definitiva
+    fecha: 2026-12-17
+    etiquetas: [tallaje, genero, sexo, nie, correccion]
+    datos_personales: true
+    estado: vigente
+
+  - id: bq-escuelas-escaladas
+    tipo: fuente
+    titulo: Escuelas para rutas de entrega y unificación de escuelas
+    descripcion: Tabla de escuelas usada en la optimización de rutas desde bodegas y en el análisis de unificación.
+    ubicacion: bigquery
+    ruta: ciencia-datos-405918.escaladas_modernizacion.escuelas
+    fecha: 2026-12-17
+    etiquetas: [escuelas, centros, rutas, bodegas, unificacion, mapa, gis, coordenadas]
+    datos_personales: false
+    estado: vigente
+
+  # --- Aplicaciones y piezas por ubicar ----------------------------------------
+
+  - id: app-mapas-escaladas
+    tipo: app
+    titulo: App mapas-escaladas (tablero de escuelas en Cloud Run)
+    descripcion: Aplicación con el tablero de escuelas, desplegada en Cloud Run.
+    ubicacion: cloud_run
+    ruta: proyecto ciencia-datos-405918, servicio mapas-escaladas
+    fecha: 2026-12-17
+    etiquetas: [mapa, escuelas, tablero, cloud run, gis]
+    datos_personales: false
+    estado: vigente
+
+  - id: ref-atlas-educativo
+    tipo: referencia
+    titulo: Atlas educativo (HTML)
+    descripcion: HTML con el análisis de unificación de escuelas y los mapas del piloto de transporte escolar. Tiene las coordenadas de centros ya corregidas.
+    ubicacion: por_ubicar
+    ruta: PENDIENTE. Preguntarle a Javier dónde está el archivo.
+    fecha: 2026-12-17
+    etiquetas: [atlas, mapa, gis, escuelas, unificacion, transporte, coordenadas, centros]
+    datos_personales: false
+    estado: por_ubicar
